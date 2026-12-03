@@ -72,5 +72,20 @@ def janken_play():
     )
 
 
+@app.route("/uranai")
+def uranai():
+    return render_template("uranai_form.html")
+
+
+@app.route("/uranai/play", methods=["POST"])
+def uranai_play():
+    return render_template(
+        "uranai_form.html",
+        submitted=True,
+        name=request.form.get("name", ""),
+        birthday=request.form.get("birthday", ""),
+    )
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8888, debug=True)

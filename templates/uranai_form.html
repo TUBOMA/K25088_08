@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ</title>
+</head>
+<body>
+  <main>
+    <h1>占いアプリ</h1>
+
+    {% if submitted %}
+    <p>入力を受け付けました。</p>
+    {% endif %}
+
+    <form action="{{ url_for('uranai_play') }}" method="POST">
+      <p>
+        <label for="name">名前</label>
+        <input type="text" id="name" name="name" value="{{ name | default('') }}">
+      </p>
+
+      <p>
+        <label for="birthday">生年月日</label>
+        <input type="date" id="birthday" name="birthday" value="{{ birthday | default('') }}">
+      </p>
+
+      <button type="submit">占う</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">トップページへ戻る</a></p>
+  </main>
+</body>
+</html>
