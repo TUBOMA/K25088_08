@@ -1,68 +1,70 @@
-from flask import Flask, request, render_template
-import random # ランダムデータ作成のためのライブラリ
+import random
+
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
-@app.route('/')
+
+@app.route("/")
 def index():
-    return render_template('index.html')
+    return render_template("index.html")
 
 
-# 2. じゃんけんアプリの入力フォーム
-@app.route('/janken')
+@app.route("/janken")
 def janken():
-    # じゃんけんの入力画面のテンプレートを呼び出し
-    return render_template('janken_form.html')
+    return render_template("janken_form.html")
 
 
-# 3. じゃんけんデータ送信先とじゃんけん結果表示画面
-@app.route('/janken/play', methods=["POST"])
+@app.route("/janken/play", methods=["POST"])
 def janken_play():
+    name = request.form.get("name") or "名無しさん"
+    hand = request.form.get("hand")
 
-    # <input type="text" id="your_name" name="name">
-    name = request.form.get("name")
-    if not name:
-        name = "名無しさん"
+    if request.form.get("is_settai") == "on":
+        # プレイヤーの手に対してCPUが負ける手
+        losing_hands = {
+            "rock": "scissor",
+            "scissor": "paper",
+            "paper": "rock",
+        }
 
-    # <input type="radio" id="hand_rock" value="rock" name="hand">
-    # <input type="radio" id="hand_scissor" value="scissor" name="hand">
-    # <input type="radio" id="hand_paper" value="paper" name="hand">
-    hand = request.form.get("hand", None)
+        # 接待モードで手が未選択の場合はグーとして扱う
+        if hand not in losing_hands:
+            hand = "rock"
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+        cpu = losing_hands[hand]
+    else:
+        cpu = random.choice(["rock", "scissor", "paper"])
 
-    # じゃんけん処理
+    # じゃんけんの勝敗を判定する
     if hand == cpu:
         result_message = "あいこ"
-    else:
-        if hand == "rock":
-            if cpu == "scissor":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "scissor":
-            if cpu == "paper":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
-        elif hand == "paper":
-            if cpu == "rock":
-                result_message = "{}の勝ち".format(name)
-            else:
-                result_message = "{}の負け".format(name)
+    elif hand == "rock":
+        if cpu == "scissor":
+            result_message = f"{name}の勝ち"
         else:
-            result_message = "後出しはダメです。"
+            result_message = f"{name}の負け"
+    elif hand == "scissor":
+        if cpu == "paper":
+            result_message = f"{name}の勝ち"
+        else:
+            result_message = f"{name}の負け"
+    elif hand == "paper":
+        if cpu == "rock":
+            result_message = f"{name}の勝ち"
+        else:
+            result_message = f"{name}の負け"
+    else:
+        result_message = "後出しはダメです。"
 
-    # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
-    return render_template('janken_play.html',
-                           result_message=result_message,
-                           name=name,
-                           hand=hand,
-                           cpu=cpu)
+    return render_template(
+        "janken_play.html",
+        result_message=result_message,
+        name=name,
+        hand=hand,
+        cpu=cpu,
+    )
 
 
-if __name__ == '__main__':
-    # portは適宜書き換えてください
+if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8888, debug=True)
