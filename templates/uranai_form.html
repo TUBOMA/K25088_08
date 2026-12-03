@@ -9,19 +9,15 @@
   <main>
     <h1>占いアプリ</h1>
 
-    {% if submitted %}
-    <p>入力を受け付けました。</p>
-    {% endif %}
-
     <form action="{{ url_for('uranai_play') }}" method="POST">
       <p>
         <label for="name">名前</label>
-        <input type="text" id="name" name="name" value="{{ name | default('') }}">
+        <input type="text" id="name" name="name">
       </p>
 
       <p>
         <label for="birthday">生年月日</label>
-        <input type="date" id="birthday" name="birthday" value="{{ birthday | default('') }}">
+        <input type="date" id="birthday" name="birthday">
       </p>
 
       <button type="submit">占う</button>

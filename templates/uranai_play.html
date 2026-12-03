@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+</head>
+<body>
+  <main>
+    <h1>占い結果</h1>
+
+    <p>今日の運勢は <strong>{{ rank }} / 5</strong> です。</p>
+    <p>{{ message }}</p>
+
+    <p><a href="{{ url_for('uranai') }}">入力画面へ戻る</a></p>
+    <p><a href="{{ url_for('index') }}">トップページへ戻る</a></p>
+  </main>
+</body>
+</html>
