@@ -1,0 +1,135 @@
+:root {
+    font-family: "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+    color: #20362c;
+    background-color: #e8efe7;
+    line-height: 1.6;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, #e3efe7, #f6eedc);
+  }
+  
+  .fortune-card {
+    width: min(100%, 30rem);
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border: 1px solid #c9d6cb;
+    border-radius: 1.25rem;
+    background-color: #fffdf8;
+    box-shadow: 0 1rem 2.5rem rgba(32, 54, 44, 0.12);
+  }
+  
+  h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 6vw, 2.25rem);
+    line-height: 1.25;
+  }
+  
+  .intro {
+    margin: 0.75rem 0 1.5rem;
+    color: #41574b;
+  }
+  
+  .fortune-form {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  
+  label {
+    font-weight: 700;
+  }
+  
+  input {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #82958a;
+    border-radius: 0.5rem;
+    background-color: white;
+    color: inherit;
+    font: inherit;
+  }
+  
+  .button {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background-color: #285e43;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  
+  .button:hover {
+    background-color: #1b4631;
+  }
+  
+  :focus-visible {
+    outline: 3px solid #8a5825;
+    outline-offset: 3px;
+  }
+  
+  .fortune-result {
+    margin: 1.25rem 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background-color: #eaf3ea;
+    text-align: center;
+  }
+  
+  .result-label,
+  .result-rank,
+  .result-message {
+    margin: 0;
+  }
+  
+  .result-rank strong {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+  
+  .result-message {
+    margin-top: 0.5rem;
+  }
+  
+  .page-links {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  
+  .page-links a {
+    color: #285e43;
+    text-underline-offset: 0.2em;
+  }
+
+  body {
+    background:
+      linear-gradient(rgba(14, 19, 39, 0.20), rgba(14, 19, 39, 0.38)),
+      url("oop2-08-uranai.jpeg") center / cover no-repeat;
+  }
+  
+  @media (min-width: 900px) {
+    body {
+      justify-items: end;
+      padding-inline: clamp(2rem, 8vw, 8rem);
+    }
+  }
