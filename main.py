@@ -1,8 +1,18 @@
 import random
+from datetime import date, datetime
 
 from flask import Flask, render_template, request
 
 app = Flask(__name__)
+
+FORTUNE_RANKS = [5, 1, 3, 2, 4]
+FORTUNE_MESSAGES = {
+    1: "今日はひと休み。予定に少し余裕を作りましょう。",
+    2: "出かける前に持ち物を確認すると安心です。",
+    3: "いつものペースで、一つずつ進めましょう。",
+    4: "気になっていたことに取り組むと、良い発見がありそうです。",
+    5: "新しいことに挑戦するのにぴったりの日です。",
+}
 
 
 @app.route("/")
@@ -21,14 +31,12 @@ def janken_play():
     hand = request.form.get("hand")
 
     if request.form.get("is_settai") == "on":
-        # プレイヤーの手に対してCPUが負ける手
         losing_hands = {
             "rock": "scissor",
             "scissor": "paper",
             "paper": "rock",
         }
 
-        # 接待モードで手が未選択の場合はグーとして扱う
         if hand not in losing_hands:
             hand = "rock"
 
@@ -36,7 +44,6 @@ def janken_play():
     else:
         cpu = random.choice(["rock", "scissor", "paper"])
 
-    # プレイヤーが勝った場合だけ True にする
     is_win = False
 
     if hand == cpu:
@@ -69,6 +76,41 @@ def janken_play():
         name=name,
         hand=hand,
         cpu=cpu,
+    )
+
+
+@app.route("/uranai")
+def uranai():
+    return render_template("uranai_form.html")
+
+
+@app.route("/uranai/play", methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "").strip()
+    birthday_text = request.form.get("birthday", "")
+
+    try:
+        birthday = datetime.strptime(birthday_text, "%Y-%m-%d").date()
+    except ValueError:
+        birthday = None
+
+    if not name or birthday is None:
+        return render_template(
+            "uranai_play.html",
+            rank=1,
+            message="入力不備で占えませんでした",
+        )
+
+    today_number = int(date.today().strftime("%Y%m%d"))
+    birthday_number = int(birthday.strftime("%Y%m%d"))
+    difference = abs(today_number - birthday_number)
+    index = (difference * len(name)) % 5
+    rank = FORTUNE_RANKS[index]
+
+    return render_template(
+        "uranai_play.html",
+        rank=rank,
+        message=FORTUNE_MESSAGES[rank],
     )
 
 
