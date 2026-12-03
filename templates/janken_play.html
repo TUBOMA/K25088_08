@@ -12,34 +12,37 @@
     <section>
       <figure>
         {% if hand == "rock" %}
-        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
+        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="グー" width="150">
         {% elif hand == "scissor" %}
-        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
+        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="チョキ" width="150">
         {% elif hand == "paper" %}
-        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
+        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="パー" width="150">
         {% else %}
-        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
+        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="未選択" width="150">
         {% endif %}
-        <figcaption>
-          {{ name }}
-        </figcaption>
+        <figcaption>{{ name }}</figcaption>
       </figure>
+
       <figure>
         {% if cpu == "rock" %}
-        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="Rock" width="150">
+        <img src="{{ url_for('static', filename='janken_gu.png') }}" alt="グー" width="150">
         {% elif cpu == "scissor" %}
-        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="Scissor" width="150">
+        <img src="{{ url_for('static', filename='janken_choki.png') }}" alt="チョキ" width="150">
         {% elif cpu == "paper" %}
-        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="Paper" width="150">
+        <img src="{{ url_for('static', filename='janken_pa.png') }}" alt="パー" width="150">
         {% else %}
-        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="Batsu" width="150">
+        <img src="{{ url_for('static', filename='mark_batsu.png') }}" alt="未選択" width="150">
         {% endif %}
-        <figcaption>
-          CPU
-        </figcaption>
+        <figcaption>CPU</figcaption>
       </figure>
     </section>
+
+    {% if is_win %}
+    <h2 style="color: red;">{{ result_message }}</h2>
+    {% else %}
     <h2>{{ result_message }}</h2>
+    {% endif %}
+
     <button type="button" onclick="window.history.back(); return false;">戻る</button>
   </main>
 </body>

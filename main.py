@@ -36,22 +36,27 @@ def janken_play():
     else:
         cpu = random.choice(["rock", "scissor", "paper"])
 
-    # じゃんけんの勝敗を判定する
+    # プレイヤーが勝った場合だけ True にする
+    is_win = False
+
     if hand == cpu:
         result_message = "あいこ"
     elif hand == "rock":
         if cpu == "scissor":
             result_message = f"{name}の勝ち"
+            is_win = True
         else:
             result_message = f"{name}の負け"
     elif hand == "scissor":
         if cpu == "paper":
             result_message = f"{name}の勝ち"
+            is_win = True
         else:
             result_message = f"{name}の負け"
     elif hand == "paper":
         if cpu == "rock":
             result_message = f"{name}の勝ち"
+            is_win = True
         else:
             result_message = f"{name}の負け"
     else:
@@ -60,6 +65,7 @@ def janken_play():
     return render_template(
         "janken_play.html",
         result_message=result_message,
+        is_win=is_win,
         name=name,
         hand=hand,
         cpu=cpu,
